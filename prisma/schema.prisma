@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Dates are saved as text like "2027-01-11" so time zones can never change a due date.
+model Order {
+  id           Int          @id @default(autoincrement())
+  reference    String       @unique
+  customerName String
+  email        String
+  service      String
+  receivedOn   String
+  stage        String
+  stageSince   String
+  neededBy     String?
+  heldFrom     String?
+  holdReason   String?
+  dataNote     String?
+  events       OrderEvent[]
+}
+
+model OrderEvent {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id])
+  action    String
+  fromStage String
+  toStage   String
+  note      String?
+  actor     String
+  at        DateTime @default(now())
+
+  @@index([orderId])
+}

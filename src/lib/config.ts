@@ -1,0 +1,1 @@
+export const TODAY: string = "2027-01-11";
